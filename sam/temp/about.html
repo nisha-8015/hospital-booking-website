@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - CityCare Hospital</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("{% static 'pic/about.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    /* Overlay to improve text readability */
+    /* .overlay { */
+      /* background: rgba(255, 255, 255, 0.85);
+      min-height: 100vh; */
+    /* } */
+
+    /* Navigation Bar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 102, 153, 0.9);
+      padding: 15px 30px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    /* About Section */
+    .about {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .about h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      color: #006699;
+    }
+
+    .about p {
+      max-width: 800px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .about .highlight {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #e6f2f8;
+      padding: 20px;
+      border-radius: 8px;
+      width: 250px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #006699;
+    }
+
+    .card p {
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo">Navex Hospital</div>
+      <ul>
+        <li><a href="{% url 'home.html' %}">Home</a></li>
+        <li><a href="{% url 'about.html' %}">About Us</a></li>
+        <li><a href="{% url 'dept.html' %}">Departments</a></li>
+        <li><a href="{% url 'doc.html' %}">Doctors</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about">
+      <h1>About Navex Hospital</h1>
+      <p>
+        At Navex Hospital, we are dedicated to providing world-class healthcare with compassion and excellence. 
+        Established in 1995, our hospital has grown into a trusted institution serving thousands of patients every year. 
+        With modern facilities, advanced medical technology, and a team of highly skilled doctors, we ensure that every patient receives the best possible care.
+      </p>
+
+      <div class="highlight">
+        <div class="card">
+          <h3>Our Mission</h3>
+          <p>To deliver affordable, quality healthcare while treating every patient with dignity and respect.</p>
+        </div>
+        <div class="card">
+          <h3>Our Vision</h3>
+          <p>To be a leading healthcare provider recognized for innovation, compassion, and excellence.</p>
+        </div>
+        <div class="card">
+          <h3>Our Values</h3>
+          <p>Integrity, empathy, teamwork, and continuous improvement guide everything we do.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

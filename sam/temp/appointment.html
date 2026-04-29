@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment - Navex Hospital</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("{% static 'pic/home.webp' %}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+    }
+    h1 { text-align: center; margin-bottom: 15px; }
+    label { margin: 8px 0 4px; display: block; }
+    input, select {
+      width: 100%; padding: 8px; border: none; border-radius: 5px; margin-bottom: 12px;
+    }
+    button {
+      padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px;
+      cursor: pointer; font-size: 15px;
+    }
+    button:hover { background: #0056b3; }
+    .availability { font-size: 13px; color: #ddd; margin-bottom: 8px; }
+    .error { color: #ff6666; font-size: 13px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Book an Appointment</h1>
+    <form method="post" action="{% url 'opp.html' %}" onsubmit="return validateAppointment()">
+      {% csrf_token %}
+      
+      <!-- Patient Details -->
+      <label for="id_name">Patient Name</label>
+      <input type="text" id="id_name" name="name" required>
+      
+      <label for="id_phone">Phone Number</label>
+      <input type="tel" id="id_phone" name="phone" required>
+      
+      <label for="id_email">Email</label>
+      <input type="email" id="id_email" name="email" required>
+      
+      <!-- Department -->
+      <label for="id_department">Department</label>
+      <select id="id_department" name="department" required>
+        <option value="">-- Select Department --</option>
+        <option value="cardiology">Cardiology</option>
+        <option value="neurology">Neurology</option>
+        <option value="orthopedics">Orthopedics</option>
+        <option value="pediatrics">Pediatrics</option>
+      </select>
+      
+      <!-- Doctor Dropdown -->
+      <label for="id_doctor">Doctor</label>
+      <select id="id_doctor" name="doctor" required>
+        <option value="">-- Select Doctor --</option>
+      </select>
+
+      <!-- Availability Sections -->
+      <div id="deptAvailability" class="availability"></div>
+      <div id="doctorAvailability" class="availability"></div>
+      <div id="errorMsg" class="error"></div>
+
+      <!-- Date -->
+      <label for="id_date">Appointment Date</label>
+      <input type="date" id="id_date" name="date" required>
+      
+      <!-- Time -->
+      <label for="id_hour">Preferred Time</label>
+      <div style="display:flex; gap:5px;">
+        <select id="id_hour" name="hour" required>
+          <option value="">Hour</option>
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option>
+          <option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option>
+          <option value="9">9</option><option value="10">10</option>
+          <option value="11">11</option><option value="12">12</option>
+        </select> 
+        <select id="id_minute" name="minute" required>
+          <option value="00">00</option>
+          <option value="15">15</option>
+          <option value="30">30</option>
+          <option value="45">45</option>
+        </select>
+        <select id="id_ampm" name="ampm" required>
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+
+      <button type="submit">Submit Appointment</button>
+    </form>
+  </div>
+
+<script>
+  const doctors = {
+    cardiology: [
+      {name: "A. Sana (Head)", availabilityDays: ["Tuesday","Thursday","Sunday"], type: "head"},
+      {name: "B. Singh (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"},
+      {name: "C. Patel (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"}
+    ],
+    neurology: [
+      {name: "J. Nithya (Head)", availabilityDays: ["Monday","Wednesday","Friday"], type: "head"},
+      {name: "B. Singh (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"},
+      {name: "C. Patel (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"}
+    ],
+    orthopedics: [
+      {name: "M. Rama (Head)", availabilityDays: ["Saturday","Monday","Thursday"], type: "head"},
+      {name: "N. Khan (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"},
+      {name: "O. Banerjee (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"}
+    ],
+    pediatrics: [
+      {name: "P. Joshi (Head)", availabilityDays: ["Friday","Wednesday"], type: "head"},
+      {name: "Q. Iyer (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"},
+      {name: "R. Mishan (Assistant)", availabilityDays: ["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"], type: "assistant"}
+    ]
+  };
+
+  const deptSelect = document.getElementById("id_department");
+  const doctorSelect = document.getElementById("id_doctor");
+  const deptAvailabilityDiv = document.getElementById("deptAvailability");
+  const doctorAvailabilityDiv = document.getElementById("doctorAvailability");
+  const errorMsg = document.getElementById("errorMsg");
+
+  // Populate doctors when department is chosen
+  deptSelect.onchange = function() {
+    const dept = this.value;
+    doctorSelect.innerHTML = '<option value="">-- Select Doctor --</option>';
+    deptAvailabilityDiv.innerHTML = "";
+    doctorAvailabilityDiv.innerHTML = "";
+    errorMsg.innerHTML = "";
+
+    if (dept && doctors[dept]) {
+      let availabilityHTML = "<strong>Doctors in " + dept + ":</strong><ul>";
+      doctors[dept].forEach(doc => {
+        const option = document.createElement("option");
+        option.value = doc.name;
+        option.textContent = doc.name;
+        doctorSelect.appendChild(option);
+
+        const timeRange = doc.type === "head" ? "10 AM - 5 PM" : "9 AM - 6 PM";
+        availabilityHTML += `<li>${doc.name}: ${doc.availabilityDays.join(", ")} (${timeRange})</li>`;
+      });
+      availabilityHTML += "</ul>";
+      deptAvailabilityDiv.innerHTML = availabilityHTML;
+    }
+  };
+
+  // Show selected doctor availability
+  doctorSelect.onchange = function() {
+    const dept = deptSelect.value;
+    const selectedDoc = doctors[dept]?.find(d => d.name === this.value);
+    if (selectedDoc) {
+      const timeRange = selectedDoc.type === "head" ? "10 AM - 5 PM" : "9 AM - 6 PM";
+      doctorAvailabilityDiv.innerHTML = `<strong>${selectedDoc.name}:</strong> Available on ${selectedDoc.availabilityDays.join(", ")} (${timeRange})`;
+    } else {
+      doctorAvailabilityDiv.innerHTML = "";
+    }
+  };
+
+  // Validate appointment
+  function validateAppointment() {
+    errorMsg.innerHTML = "";
+    const dept = deptSelect.value;
+    const doctorName = doctorSelect.value;
+    const date = document.getElementById("id_date").value;
+    const hour = parseInt(document.getElementById("id_hour").value);
+    const ampm = document.getElementById("id_ampm").value;
+
+    if (!dept || !doctorName || !date) {
+      errorMsg.innerHTML = "Please select department, doctor, and date.";
+      return false;
+    }
+
+    const selectedDoc = doctors[dept]?.find(d => d.name === doctorName);
+    if (!selectedDoc) return false;
+
+    // Check day availability
+    const dayName = new Date(date).toLocaleDateString("en-US", { weekday: "long" });
+    if (!selectedDoc.availabilityDays.includes(dayName)) {
+      errorMsg.innerHTML = "Doctor not available on selected date.";
+      return false;
+    }
+
+    // Convert selected time to 24-hour format
+    let appointmentHour = hour;
+    if (ampm === "PM" && hour !== 12) appointmentHour += 12;
+    if (ampm === "AM" && hour === 12) appointmentHour = 0;
+
+    // Doctor working hours
+    const startHour = selectedDoc.type === "head" ? 10 : 9;
+    const endHour = selectedDoc.type === "head" ? 17 : 18;
+
+    if (appointmentHour < startHour || appointmentHour >= endHour) {
+      errorMsg.innerHTML = "Selected time is outside doctor's working hours.";
+      return false;
+    }
+
+    return true; // ✅ Appointment is valid
+  }
+</script>

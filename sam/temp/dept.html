@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Departments</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("{% static 'pic/dept.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    /* Navigation Bar */
+     nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 102, 153, 0.9);
+      padding: 15px 30px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .overlay {
+      background-color: rgba(0,0,0,0.6);
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 3em;
+    }
+
+    .departments {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 200px;
+    }
+
+    .department {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .department:hover {
+      transform: scale(1.05);
+    }
+
+    .department img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .department h2 {
+      margin: 10px 0;
+      font-size: 1.5em;
+      color: #ffd700;
+    }
+
+    .department p {
+      font-size: 0.95em;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">Navex Hospital</div>
+    <ul>
+      <li><a href="{% url 'home.html' %}">Home</a></li>
+      <li><a href="{% url 'about.html' %}">About Us</a></li>
+      <li><a href="{% url 'dept.html' %}">Departments</a></li>
+      <li><a href="{% url 'doc.html' %}">Doctors</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="overlay">
+    <h1>Our Hospital Departments</h1>
+    <div class="departments">
+      <div class="department">
+        <img src="{% static 'pic/card.jpg' %}" alt="Cardiology Department">
+        <h2>Cardiology</h2>
+        <p>Specialized care for heart and vascular conditions.</p>
+      </div>
+      <div class="department">
+        <img src="{% static 'pic/neu.jpg' %}" alt="Neurology Department">
+        <h2>Neurology</h2>
+        <p>Comprehensive treatment for brain and nervous system disorders.</p>
+      </div>
+      <div class="department">
+        <img src="{% static 'pic/ortho.jpg' %}" alt="Orthopedics Department">
+        <h2>Orthopedics</h2>
+        <p>Advanced care for bones, joints, and muscles.</p>
+      </div>
+      <div class="department">
+        <img src="{% static 'pic/pedi.jpg' %}" alt="Pediatrics Department">
+        <h2>Pediatrics</h2>
+        <p>Dedicated healthcare for infants, children, and adolescents.</p>
+      </div>
+      <div class="department">
+        <img src="{% static 'pic/radio.jpg' %}" alt="Radiology Department">
+        <h2>Radiology</h2>
+        <p>Modern imaging services for accurate diagnosis.</p>
+      </div>
+      <div class="department">
+        <img src="{% static 'pic/emg.jpg' %}" alt="Emergency Department">
+        <h2>Emergency</h2>
+        <p>24/7 emergency care for urgent medical needs.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

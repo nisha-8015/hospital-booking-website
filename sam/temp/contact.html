@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Contact Page</title>
+  {% load static %}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("{% static 'pic/home.webp ' %}") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 102, 153, 0.9);
+      padding: 15px 30px;
+      position: relative;
+      
+    }
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .contact-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      position: relative;
+      top: 150px;
+      left: 630px;
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .contact-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact-container button:hover {
+      background-color: #023e8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <nav>
+      <div class="logo">Navex Hospital</div>
+      <ul>
+        <li><a href="{% url 'home.html' %}">Home</a></li>
+        <li><a href="{% url 'about.html' %}">About Us</a></li>
+        <li><a href="{% url 'dept.html' %}">Departments</a></li>
+        <li><a href="{% url 'doc.html' %}">Doctors</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="contact-container">
+      <h2>Contact Us</h2>
+      <form method="POST" action="{% url 'contact.html' %}">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

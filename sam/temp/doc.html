@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Doctors</title>
+  {% load static %}
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      /* Single background for the whole page */
+      background-image: url("{% static 'pic/home.webp' %}");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 102, 153, 0.9);
+      padding: 15px 30px;
+    }
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .department {
+      padding: 40px;
+      margin: 30px;
+      background: rgba(0,0,0,0.6); /* overlay for readability */
+      border-radius: 10px;
+    }
+    .department h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px #000;
+    }
+    .doctors {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .doctor-card {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      width: 200px;
+    }
+    .doctor-card img {
+    width: 180px;        /* fixed width */
+    height: 180px;       /* fixed height */
+    border-radius: 50%;  /* circular frame */
+    object-fit: cover;   /* zooms/crops to fill the circle */
+    object-position: top; /* keeps the top (face area) visible */
+    margin-bottom: 10px;
+    }
+
+
+    .doctor-card h3 {
+      margin: 5px 0;
+    }
+    .doctor-card p {
+      font-size: 14px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Navex Hospital</div>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li><a href="{% url 'dept.html' %}">Departments</a></li>
+      <li><a href="#">Doctors</a></li>
+      <li><a href="{% url 'contact.html' %}">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cardiology -->
+  <section class="department">
+    <h2>Cardiology Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/card2.jpg' %}" alt="Head Cardiologist">
+        <h3>Dr. A. Sana</h3>
+        <p>Head Cardiologist</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/card1.jpg' %}" alt="Assistant Cardiologist">
+        <h3>Dr. B. Singh</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/card3.jpg' %}" alt="Assistant Cardiologist">
+        <h3>Dr. C. Patel</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Radiology -->
+  <section class="department">
+    <h2>Radiology Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/rad1.jpg' %}" alt="Head Radiologist">
+        <h3>Dr. D. Rao</h3>
+        <p>Head Radiologist</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/rad2.jpg' %}" alt="Assistant Radiologist">
+        <h3>Dr. E. Sharma</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/rad3.jpg' %}" alt="Assistant Radiologist">
+        <h3>Dr. F. Mehta</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency -->
+  <section class="department">
+    <h2>Emergency Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/emg1.jpg' %}" alt="Head Emergency Doctor">
+        <h3>Dr. G. Pavithra</h3>
+        <p>Head Emergency</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/emg2.jpg' %}" alt="Assistant Emergency Doctor">
+        <h3>Dr. H. Ali</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/emg3.jpg' %}" alt="Assistant Emergency Doctor">
+        <h3>Dr. I. Das</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neurology -->
+  <section class="department">
+    <h2>Neurology Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/neu1.jpg' %}" alt="Head Neurologist">
+        <h3>Dr. J. Nithya</h3>
+        <p>Head Neurologist</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/neu2.jpg' %}" alt="Assistant Neurologist">
+        <h3>Dr. K. Nair</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/neu3.jpg' %}" alt="Assistant Neurologist">
+        <h3>Dr. L. Gupta</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orthopedic -->
+  <section class="department">
+    <h2>Orthopedic Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/ortho1.jpg' %}" alt="Head Orthopedic">
+        <h3>Dr. M. Rama</h3>
+        <p>Head Orthopedic</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/ortho2.jpg' %}" alt="Assistant Orthopedic">
+        <h3>Dr. N. Khan</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/ortho3.jpg' %}" alt="Assistant Orthopedic">
+        <h3>Dr. O. Banerjee</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pediatrics -->
+  <section class="department">
+    <h2>Pediatrics Department</h2>
+    <div class="doctors">
+      <div class="doctor-card">
+        <img src="{% static 'pic/jo.jpg' %}" alt="Head Pediatrician">
+        <h3>Dr. P. Joshi</h3>
+        <p>Head Pediatrician</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/pedi2.jpg' %}" alt="Assistant Pediatrician">
+        <h3>Dr. Q. Iyer</h3>
+        <p>Assistant</p>
+      </div>
+      <div class="doctor-card">
+        <img src="{% static 'pic/pedi3.jpg' %}" alt="Assistant Pediatrician">
+        <h3>Dr. R. Mishan</h3>
+        <p>Assistant</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
